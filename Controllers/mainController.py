@@ -1,13 +1,12 @@
 import sys
 sys.path.insert(0, "../Models")
 
-import novel
+from controller import DataController 
+from views import mainMenu 
 
-class novelController:
-    def getNovels():
-        novels = []
+class MainMenuController(DataController):
+    def __init__(self):
+        DataController.__init__(self)
         
-        for i in range(0,10):
-            novels.append(novel(f"Title: {i}"))
-        
-        return novels
+    def getView(parent, sceneController):
+        return mainMenu(parent, sceneController)

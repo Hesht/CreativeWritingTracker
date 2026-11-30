@@ -1,9 +1,12 @@
 import sys
 sys.path.insert(0, "./Views")
+sys.path.insert(0, "./Controllers")
 
 import tkinter as tk
 from views import mainMenu 
 from views import novels 
+from mainController import MainMenuController 
+from novelController import NovelController 
 
 class creativeTrackerApp(tk.Tk):
     
@@ -18,9 +21,9 @@ class creativeTrackerApp(tk.Tk):
         
         self.frames = {}
         
-        for F in (mainMenu, novels):
-            frame = F(container, self)
-            self.frames[F] = frame
+        for F in (MainMenuController, NovelController):
+            frame = F.getView(container, self)
+            self.frames[type(frame)] = frame
             
             frame.grid(row = 0, column = 0, sticky = "nsew")
         
