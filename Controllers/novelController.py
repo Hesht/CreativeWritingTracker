@@ -1,20 +1,16 @@
-import sys
-sys.path.insert(0, "../Models")
-sys.path.insert(0, "../Views")
-
 from controller import DataController 
-from views import novels 
-#from novel import Novel
+from views import Novels 
+from novel import Novel
 
 class NovelController(DataController):
     def getNovels():
-        return
-        #novels = []
+        novels = []
         
-        #for i in range(0,10):
-            #novels.append(novel(f"Title: {i}"))
+        for i in range(0,10):
+            novels.append(Novel(f"Title: {i}"))
         
-        #return novels
+        return novels
         
-    def getView(parent, sceneController):
-        return novels(parent, sceneController)
+    def getView(self, parent, sceneController):
+        novels = self.getNovels()
+        return Novels(parent, sceneController, novels)
